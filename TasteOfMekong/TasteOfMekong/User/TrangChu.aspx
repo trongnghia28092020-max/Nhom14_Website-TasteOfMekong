@@ -320,6 +320,301 @@
             padding: 50px 0 25px;
             color: var(--color-brown);
         }
+    
+
+        /* ===== HIỆU ỨNG NÂNG CẤP – GIỮ NGUYÊN GIAO DIỆN & BẢNG MÀU ===== */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .navbar-custom {
+            transition: box-shadow .35s ease, background-color .35s ease;
+        }
+        .navbar-custom:hover {
+            box-shadow: 0 8px 28px rgba(56, 46, 38, .07);
+        }
+        .brand-logo {
+            transition: letter-spacing .3s ease, transform .3s ease;
+        }
+        .brand-logo:hover {
+            letter-spacing: .15px;
+            transform: translateY(-1px);
+        }
+        .nav-link {
+            position: relative;
+            transition: color .25s ease, transform .25s ease;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 2px;
+            height: 2px;
+            border-radius: 10px;
+            background: var(--color-terracotta);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform .28s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .btn-terracotta,
+        .btn-outline-terracotta {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition: transform .28s cubic-bezier(.2,.8,.2,1),
+                        box-shadow .28s ease, background-color .28s ease,
+                        color .28s ease;
+        }
+        .btn-terracotta::before,
+        .btn-outline-terracotta::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: -60%;
+            left: -75%;
+            width: 45%;
+            height: 220%;
+            background: rgba(255,255,255,.24);
+            transform: rotate(24deg);
+            transition: left .55s ease;
+        }
+        .btn-terracotta:hover::before,
+        .btn-outline-terracotta:hover::before {
+            left: 135%;
+        }
+        .btn-terracotta:active,
+        .btn-outline-terracotta:active {
+            transform: translateY(1px) scale(.98);
+        }
+
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            background-size: 180% 180%;
+            animation: heroGradient 13s ease-in-out infinite alternate;
+        }
+        .hero-badge {
+            animation: badgeFloat 4s ease-in-out infinite;
+        }
+        .hero-title {
+            animation: titleEnter .85s cubic-bezier(.2,.75,.25,1) both;
+        }
+        .hero-title span {
+            display: inline;
+            background: linear-gradient(90deg, var(--color-terracotta), #D18A58, var(--color-terracotta));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 6s linear infinite;
+        }
+        .hero-img-frame {
+            transition: transform .6s cubic-bezier(.2,.75,.25,1),
+                        box-shadow .6s ease;
+            animation: heroImageEnter 1s .15s cubic-bezier(.2,.75,.25,1) both,
+                       gentleFloat 6s 1.2s ease-in-out infinite;
+        }
+        .hero-img-frame:hover {
+            transform: translateY(-7px) scale(1.012);
+            box-shadow: 0 28px 55px rgba(56, 46, 38, .15);
+        }
+
+        .img-placeholder-box {
+            transition: border-color .35s ease, background-position .6s ease,
+                        filter .35s ease;
+            background-size: 160% 160%;
+            animation: placeholderGlow 8s ease-in-out infinite alternate;
+        }
+        .img-placeholder-box i {
+            transition: transform .45s cubic-bezier(.2,.8,.2,1),
+                        opacity .35s ease;
+        }
+        .img-placeholder-box:hover i {
+            transform: translateY(-5px) scale(1.12) rotate(-4deg);
+            opacity: 1;
+        }
+        .img-placeholder-box img {
+            transition: transform .75s cubic-bezier(.2,.75,.25,1),
+                        filter .5s ease;
+        }
+        .img-placeholder-box:hover img {
+            transform: scale(1.07);
+            filter: saturate(1.08);
+        }
+
+        .section-subtitle {
+            transition: letter-spacing .3s ease, color .3s ease;
+        }
+        section:hover > .container .section-subtitle {
+            letter-spacing: 1.35px;
+        }
+        .section-heading {
+            transition: color .3s ease;
+        }
+
+        .featured-banner-card {
+            transition: transform .45s cubic-bezier(.2,.75,.25,1),
+                        box-shadow .45s ease;
+        }
+        .featured-banner-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 48px rgba(56, 46, 38, .10);
+        }
+        .carousel-item {
+            transition: transform .75s ease-in-out;
+        }
+        #featuredCarousel .carousel-indicators [data-bs-target] {
+            width: 24px;
+            height: 4px;
+            border: 0;
+            border-radius: 10px;
+            background-color: var(--color-terracotta);
+            transition: width .3s ease, opacity .3s ease;
+        }
+        #featuredCarousel .carousel-indicators .active {
+            width: 38px;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform .38s cubic-bezier(.2,.8,.2,1),
+                        box-shadow .38s ease, border-color .3s ease,
+                        background-color .3s ease;
+        }
+        .category-card::after {
+            content: "";
+            position: absolute;
+            width: 115px;
+            height: 115px;
+            right: -65px;
+            bottom: -70px;
+            border-radius: 50%;
+            background: rgba(184, 107, 61, .07);
+            transition: transform .45s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 34px rgba(56, 46, 38, .11);
+        }
+        .category-card:hover::after {
+            transform: scale(2.1);
+        }
+        .category-icon-box {
+            transition: transform .4s cubic-bezier(.2,.8,.2,1),
+                        background-color .3s ease, color .3s ease;
+        }
+        .category-card:hover .category-icon-box {
+            transform: translateY(-3px) rotate(-5deg) scale(1.08);
+        }
+
+        .recipe-card {
+            transition: transform .42s cubic-bezier(.2,.8,.2,1),
+                        box-shadow .42s ease, border-color .3s ease;
+        }
+        .recipe-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 22px 42px rgba(56, 46, 38, .13);
+        }
+        .recipe-card .recipe-img-frame {
+            transition: border-color .3s ease;
+        }
+        .recipe-card:hover .recipe-img-frame {
+            border-bottom-color: rgba(184, 107, 61, .55);
+        }
+        .recipe-card .badge-new,
+        .recipe-card .badge-fav {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .recipe-card:hover .badge-new {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(104, 123, 83, .22);
+        }
+        .recipe-card:hover .badge-fav {
+            transform: scale(1.06);
+            box-shadow: 0 5px 14px rgba(217, 78, 78, .15);
+        }
+        .recipe-title {
+            transition: color .25s ease;
+        }
+        .recipe-card a:not(.recipe-title) {
+            transition: color .25s ease, letter-spacing .25s ease;
+        }
+        .recipe-card a:not(.recipe-title):hover {
+            letter-spacing: .15px;
+        }
+
+        .footer-custom a {
+            transition: color .25s ease, transform .25s ease;
+        }
+        .footer-custom li a:hover {
+            color: var(--color-terracotta) !important;
+            transform: translateX(4px);
+        }
+        .footer-custom .badge {
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .footer-custom .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(56, 46, 38, .09);
+        }
+
+        @keyframes heroGradient {
+            from { background-position: 0% 40%; }
+            to { background-position: 100% 60%; }
+        }
+        @keyframes titleEnter {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heroImageEnter {
+            from { opacity: 0; transform: translateX(24px) scale(.97); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes gentleFloat {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -7px; }
+        }
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        @keyframes textShimmer {
+            to { background-position: 200% center; }
+        }
+        @keyframes placeholderGlow {
+            from { background-position: 0% 50%; }
+            to { background-position: 100% 50%; }
+        }
+
+        @media (max-width: 991.98px) {
+            .nav-link::after { display: none; }
+            .hero-img-frame { animation: heroImageEnter 1s .15s both; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -390,7 +685,7 @@
                     </div>
 
                     <div class="col-lg-6">
-                        <!-- KHUNG CHỨA ẢNH HERO ĐỂ TRỐNG MẶC ĐỊNH -->
+                        
                         <div class="img-placeholder-box hero-img-frame">
                             <i class="bi bi-image"></i>
                             <span>Khung ảnh giới thiệu TasteOfMekong (600x400px)<br />Bạn tự chèn thẻ &lt;img src="..." /&gt; tại đây</span>
@@ -400,7 +695,7 @@
             </div>
         </section>
 
-        <!-- 2. BANNER MÓN ĂN NỔI BẬT -->
+        <!-- 2.banner mon an-->
         <section class="section-padding pt-3">
             <div class="container">
                 <div class="d-flex justify-content-between align-items-end mb-4">
@@ -410,10 +705,10 @@
                     </div>
                 </div>
 
-                <!-- Carousel Banner Món Nổi Bật -->
+                
                 <div id="featuredCarousel" class="carousel slide featured-banner-card" data-bs-ride="carousel">
                     <div class="carousel-inner">
-                        <!-- Slide 1 -->
+                        
                         <div class="carousel-item active">
                             <div class="row g-0 align-items-center">
                                 <div class="col-lg-6">
