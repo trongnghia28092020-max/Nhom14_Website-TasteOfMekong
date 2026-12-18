@@ -74,6 +74,15 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Admin\Dashboard.aspx" />
+    <Content Include="Admin\QuanLyBinhLuan.aspx" />
+    <Content Include="Admin\QuanLyDanhGia.aspx" />
+    <Content Include="Admin\QuanLyDanhMuc.aspx" />
+    <Content Include="Admin\QuanLyDiaPhuong.aspx" />
+    <Content Include="Admin\QuanLyMonAn.aspx" />
+    <Content Include="Admin\QuanLyNguyenLieu.aspx" />
+    <Content Include="Admin\QuanLyTaiKhoan.aspx" />
+    <Content Include="Admin\ThemSuaMonAn.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -97,16 +106,111 @@
     <Content Include="Scripts\bootstrap.esm.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="User\ChiTietMonAn.aspx" />
     <Content Include="User\DangKy.aspx" />
     <Content Include="User\DangNhap.aspx" />
+    <Content Include="User\DiaPhuong.aspx" />
+    <Content Include="User\MonAn.aspx" />
+    <Content Include="User\MonAnYeuThich.aspx" />
+    <Content Include="User\ThongTinCaNhan.aspx" />
     <Content Include="User\TrangChu.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin\Admin.Master.cs">
+      <DependentUpon>Admin.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Admin.Master.designer.cs">
+      <DependentUpon>Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyBinhLuan.aspx.cs">
+      <DependentUpon>QuanLyBinhLuan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyBinhLuan.aspx.designer.cs">
+      <DependentUpon>QuanLyBinhLuan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyDanhGia.aspx.cs">
+      <DependentUpon>QuanLyDanhGia.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyDanhGia.aspx.designer.cs">
+      <DependentUpon>QuanLyDanhGia.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyDanhMuc.aspx.cs">
+      <DependentUpon>QuanLyDanhMuc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyDanhMuc.aspx.designer.cs">
+      <DependentUpon>QuanLyDanhMuc.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyDiaPhuong.aspx.cs">
+      <DependentUpon>QuanLyDiaPhuong.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyDiaPhuong.aspx.designer.cs">
+      <DependentUpon>QuanLyDiaPhuong.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyMonAn.aspx.cs">
+      <DependentUpon>QuanLyMonAn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyMonAn.aspx.designer.cs">
+      <DependentUpon>QuanLyMonAn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyNguyenLieu.aspx.cs">
+      <DependentUpon>QuanLyNguyenLieu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyNguyenLieu.aspx.designer.cs">
+      <DependentUpon>QuanLyNguyenLieu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyTaiKhoan.aspx.cs">
+      <DependentUpon>QuanLyTaiKhoan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyTaiKhoan.aspx.designer.cs">
+      <DependentUpon>QuanLyTaiKhoan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ThemSuaMonAn.aspx.cs">
+      <DependentUpon>ThemSuaMonAn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ThemSuaMonAn.aspx.designer.cs">
+      <DependentUpon>ThemSuaMonAn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BLL\DanhMucBLL.cs" />
+    <Compile Include="BLL\DiaPhuongBLL.cs" />
+    <Compile Include="BLL\MonAnBLL.cs" />
+    <Compile Include="BLL\NguyenLieuBLL.cs" />
+    <Compile Include="BLL\TaiKhoanBLL.cs" />
+    <Compile Include="BLL\TuongTacBLL.cs" />
+    <Compile Include="DAL\DanhMucDAL.cs" />
+    <Compile Include="DAL\DBConnect.cs" />
+    <Compile Include="DAL\DiaPhuongDAL.cs" />
+    <Compile Include="DAL\MonAnDAL.cs" />
+    <Compile Include="DAL\NguyenLieuDAL.cs" />
+    <Compile Include="DAL\TaiKhoanDAL.cs" />
+    <Compile Include="DAL\TuongTacDAL.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="User\ChiTietMonAn.aspx.cs">
+      <DependentUpon>ChiTietMonAn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\ChiTietMonAn.aspx.designer.cs">
+      <DependentUpon>ChiTietMonAn.aspx</DependentUpon>
+    </Compile>
     <Compile Include="User\DangKy.aspx.cs">
       <DependentUpon>DangKy.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -120,6 +224,41 @@
     </Compile>
     <Compile Include="User\DangNhap.aspx.designer.cs">
       <DependentUpon>DangNhap.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\DiaPhuong.aspx.cs">
+      <DependentUpon>DiaPhuong.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\DiaPhuong.aspx.designer.cs">
+      <DependentUpon>DiaPhuong.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\MonAn.aspx.cs">
+      <DependentUpon>MonAn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\MonAn.aspx.designer.cs">
+      <DependentUpon>MonAn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\MonAnYeuThich.aspx.cs">
+      <DependentUpon>MonAnYeuThich.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\MonAnYeuThich.aspx.designer.cs">
+      <DependentUpon>MonAnYeuThich.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="User\ThongTinCaNhan.aspx.cs">
+      <DependentUpon>ThongTinCaNhan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\ThongTinCaNhan.aspx.designer.cs">
+      <DependentUpon>ThongTinCaNhan.aspx</DependentUpon>
     </Compile>
     <Compile Include="User\TrangChu.aspx.cs">
       <DependentUpon>TrangChu.aspx</DependentUpon>
@@ -146,6 +285,7 @@
     <Content Include="Content\bootstrap-grid.rtl.css.map" />
     <Content Include="Content\bootstrap-grid.min.css.map" />
     <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="Admin\Admin.Master" />
     <None Include="packages.config" />
     <Content Include="Scripts\bootstrap.min.js.map" />
     <Content Include="Scripts\bootstrap.js.map" />
@@ -153,6 +293,7 @@
     <Content Include="Scripts\bootstrap.esm.js.map" />
     <Content Include="Scripts\bootstrap.bundle.min.js.map" />
     <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="User\Site.Master" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -161,9 +302,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Admin\" />
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="NewFolder1\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
