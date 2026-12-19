@@ -5,7 +5,7 @@ using System.Web;
 
 namespace TasteOfMekong.DAL
 {
-    public class DBConnect
+    public class YeuThichDAL
     {
     }
 }

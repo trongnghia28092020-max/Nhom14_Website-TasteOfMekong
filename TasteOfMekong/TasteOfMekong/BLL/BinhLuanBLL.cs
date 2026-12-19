@@ -5,7 +5,7 @@ using System.Web;
 
 namespace TasteOfMekong.BLL
 {
-    public class TuongTacBLL
+    public class BinhLuanBLL
     {
     }
 }

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ThemSuaMonAn.aspx.cs" Inherits="TasteOfMekong.Admin.ThemSuaMonAn" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ThemMonAn.aspx.cs" Inherits="TasteOfMekong.Admin.ThemSuaMonAn" %>
 
 <!DOCTYPE html>
 
