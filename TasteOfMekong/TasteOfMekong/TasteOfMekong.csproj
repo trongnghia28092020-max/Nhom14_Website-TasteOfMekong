@@ -99,21 +99,21 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
-    <Content Include="Global.asax" />
+    <Content Include="User\ChiTietMonAn.aspx" />
+    <Content Include="User\DiaPhuong.aspx" />
+    <Content Include="User\Global.asax" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
     <Content Include="Scripts\bootstrap.esm.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
-    <Content Include="ChiTietMonAn.aspx" />
-    <Content Include="DangKy.aspx" />
-    <Content Include="DangNhap.aspx" />
-    <Content Include="DiaPhuong.aspx" />
-    <Content Include="MonAn.aspx" />
-    <Content Include="MonAnYeuThich.aspx" />
-    <Content Include="ThongTinCaNhan.aspx" />
-    <Content Include="TrangChu.aspx" />
+    <Content Include="User\DangKy.aspx" />
+    <Content Include="User\DangNhap.aspx" />
+    <Content Include="User\MonAn.aspx" />
+    <Content Include="User\MonAnYeuThich.aspx" />
+    <Content Include="User\ThongTinCaNhan.aspx" />
+    <Content Include="User\TrangChu.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -190,7 +190,15 @@
     <Compile Include="DAL\BinhLuanDAL.cs" />
     <Compile Include="DAL\TasteOfMekongDbContext.cs" />
     <Compile Include="DAL\YeuThichDAL.cs" />
-    <Compile Include="Global.asax.cs">
+    <Compile Include="User\ChiTietMonAn.aspx.cs">
+      <DependentUpon>ChiTietMonAn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\DiaPhuong.aspx.cs">
+      <DependentUpon>DiaPhuong.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Migrations\202612191538579_InitialCreate.cs" />
@@ -209,68 +217,51 @@
     <Compile Include="Models\TaiKhoan.cs" />
     <Compile Include="Models\YeuThich.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ChiTietMonAn.aspx.cs">
-      <DependentUpon>ChiTietMonAn.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ChiTietMonAn.aspx.designer.cs">
-      <DependentUpon>ChiTietMonAn.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="DangKy.aspx.cs">
+    <Compile Include="User\DangKy.aspx.cs">
       <DependentUpon>DangKy.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="DangKy.aspx.designer.cs">
+    <Compile Include="User\DangKy.aspx.designer.cs">
       <DependentUpon>DangKy.aspx</DependentUpon>
     </Compile>
-    <Compile Include="DangNhap.aspx.cs">
+    <Compile Include="User\DangNhap.aspx.cs">
       <DependentUpon>DangNhap.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="DangNhap.aspx.designer.cs">
+    <Compile Include="User\DangNhap.aspx.designer.cs">
       <DependentUpon>DangNhap.aspx</DependentUpon>
     </Compile>
-    <Compile Include="DiaPhuong.aspx.cs">
-      <DependentUpon>DiaPhuong.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="DiaPhuong.aspx.designer.cs">
-      <DependentUpon>DiaPhuong.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MonAn.aspx.cs">
+    <Compile Include="User\MonAn.aspx.cs">
       <DependentUpon>MonAn.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="MonAn.aspx.designer.cs">
+    <Compile Include="User\MonAn.aspx.designer.cs">
       <DependentUpon>MonAn.aspx</DependentUpon>
     </Compile>
-    <Compile Include="MonAnYeuThich.aspx.cs">
+    <Compile Include="User\MonAnYeuThich.aspx.cs">
       <DependentUpon>MonAnYeuThich.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="MonAnYeuThich.aspx.designer.cs">
-      <DependentUpon>MonAnYeuThich.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Site.Master.cs">
+    <Compile Include="User\Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Site.Master.designer.cs">
+    <Compile Include="User\Site.Master.designer.cs">
       <DependentUpon>Site.Master</DependentUpon>
     </Compile>
     <Compile Include="TasteOfMekongModel.cs" />
-    <Compile Include="ThongTinCaNhan.aspx.cs">
+    <Compile Include="User\ThongTinCaNhan.aspx.cs">
       <DependentUpon>ThongTinCaNhan.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ThongTinCaNhan.aspx.designer.cs">
+    <Compile Include="User\ThongTinCaNhan.aspx.designer.cs">
       <DependentUpon>ThongTinCaNhan.aspx</DependentUpon>
     </Compile>
-    <Compile Include="TrangChu.aspx.cs">
+    <Compile Include="User\TrangChu.aspx.cs">
       <DependentUpon>TrangChu.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="TrangChu.aspx.designer.cs">
+    <Compile Include="User\TrangChu.aspx.designer.cs">
       <DependentUpon>TrangChu.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -299,7 +290,7 @@
     <Content Include="Scripts\bootstrap.esm.js.map" />
     <Content Include="Scripts\bootstrap.bundle.min.js.map" />
     <Content Include="Scripts\bootstrap.bundle.js.map" />
-    <Content Include="Site.Master" />
+    <Content Include="User\Site.Master" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -312,7 +303,6 @@
     <Folder Include="Images\Banner\" />
     <Folder Include="Images\DiaPhuong\" />
     <Folder Include="Images\MonAn\" />
-    <Folder Include="NewFolder1\" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202612191538579_InitialCreate.resx">

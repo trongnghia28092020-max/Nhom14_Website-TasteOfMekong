@@ -1,0 +1,300 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="TasteOfMekong.User.Site" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">TasteOfMekong</asp:ContentPlaceHolder></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --color-terracotta: #B86B3D;
+            --color-terracotta-hover: #9E572D;
+            --color-cream: #F8F1E7;
+            --color-cream-light: #FCF9F4;
+            --color-green: #687B53;
+            --color-brown: #382E26;
+            --color-text-muted: #6E6259;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--color-brown);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(184, 107, 61, 0.15);
+            padding: 14px 0;
+            transition: box-shadow .35s ease, background-color .35s ease;
+        }
+        .navbar-custom:hover {
+            box-shadow: 0 8px 28px rgba(56, 46, 38, .07);
+        }
+        .brand-logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--color-terracotta) !important;
+            letter-spacing: -0.5px;
+            transition: letter-spacing .3s ease, transform .3s ease;
+        }
+        .brand-logo:hover {
+            letter-spacing: .15px;
+            transform: translateY(-1px);
+        }
+        .brand-logo span {
+            color: var(--color-green);
+        }
+        .nav-link {
+            position: relative;
+            color: var(--color-brown) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: color .25s ease, transform .25s ease;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 2px;
+            height: 2px;
+            border-radius: 10px;
+            background: var(--color-terracotta);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform .28s ease;
+        }
+        .nav-link:hover {
+            color: var(--color-terracotta) !important;
+            transform: translateY(-2px);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Buttons */
+        .btn-terracotta {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background-color: var(--color-terracotta);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, background-color .28s ease, color .28s ease;
+        }
+        .btn-terracotta:hover {
+            background-color: var(--color-terracotta-hover);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(184, 107, 61, 0.25);
+        }
+        .btn-outline-terracotta {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            border: 2px solid var(--color-terracotta);
+            color: var(--color-terracotta);
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-weight: 600;
+            background: transparent;
+            transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, background-color .28s ease, color .28s ease;
+        }
+        .btn-outline-terracotta:hover {
+            background-color: var(--color-terracotta);
+            color: #fff;
+        }
+        .btn-terracotta::before,
+        .btn-outline-terracotta::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: -60%;
+            left: -75%;
+            width: 45%;
+            height: 220%;
+            background: rgba(255,255,255,.24);
+            transform: rotate(24deg);
+            transition: left .55s ease;
+        }
+        .btn-terracotta:hover::before,
+        .btn-outline-terracotta:hover::before {
+            left: 135%;
+        }
+
+        /* Shared image placeholder */
+        .img-placeholder-box {
+            background: linear-gradient(135deg, var(--color-cream) 0%, #EFE4D4 100%);
+            border: 2px dashed rgba(184, 107, 61, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-terracotta);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .35s ease, background-position .6s ease, filter .35s ease;
+        }
+        .img-placeholder-box i {
+            font-size: 2.2rem;
+            opacity: 0.7;
+            margin-bottom: 6px;
+            transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
+        }
+        .img-placeholder-box:hover i {
+            transform: translateY(-5px) scale(1.12) rotate(-4deg);
+            opacity: 1;
+        }
+        .img-placeholder-box span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.85;
+            padding: 0 12px;
+        }
+        .img-placeholder-box img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .75s cubic-bezier(.2,.75,.25,1), filter .5s ease;
+        }
+        .img-placeholder-box:hover img {
+            transform: scale(1.07);
+            filter: saturate(1.08);
+        }
+
+        /* Footer */
+        .footer-custom {
+            background-color: var(--color-cream);
+            border-top: 1px solid rgba(184, 107, 61, 0.15);
+            padding: 50px 0 25px;
+            color: var(--color-brown);
+        }
+        .footer-custom a {
+            transition: color .25s ease, transform .25s ease;
+        }
+        .footer-custom li a:hover {
+            color: var(--color-terracotta) !important;
+            transform: translateX(4px);
+        }
+        .footer-custom .badge {
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .footer-custom .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(56, 46, 38, .09);
+        }
+
+        @media (max-width: 991.98px) {
+            .nav-link::after { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+            <div class="container">
+                <a class="navbar-brand brand-logo" href="<%= ResolveUrl("~/User/TrangChu.aspx") %>">
+                    <i class="bi bi-compass-fill me-1"></i>TasteOf<span>Mekong</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/User/TrangChu.aspx") %>">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/User/MonAn.aspx") %>">Khám phá công thức</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/User/DiaPhuong.aspx") %>">Đặc sản địa phương</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/User/MonAnYeuThich.aspx") %>">Món đã lưu</a></li>
+                    </ul>
+                    <div class="d-flex gap-2">
+                        <a href="<%= ResolveUrl("~/User/DangNhap.aspx") %>" class="btn btn-outline-terracotta btn-sm px-3">Đăng nhập</a>
+                        <a href="<%= ResolveUrl("~/User/DangKy.aspx") %>" class="btn btn-terracotta btn-sm px-3">Đăng ký</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        </asp:ContentPlaceHolder>
+
+        <footer class="footer-custom">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <a class="brand-logo text-decoration-none d-inline-block mb-2" href="<%= ResolveUrl("~/User/TrangChu.aspx") %>">
+                            <i class="bi bi-compass-fill me-1"></i>TasteOf<span>Mekong</span>
+                        </a>
+                        <p class="small text-muted mb-0">
+                            Website lưu trữ và chia sẻ công thức ẩm thực truyền thống các tỉnh thành Đồng bằng sông Cửu Long. Lan tỏa hương vị quê hương đến mọi gian bếp Việt.
+                        </p>
+                    </div>
+                    <div class="col-lg-3 col-6">
+                        <h6 class="fw-bold mb-3">Khám phá</h6>
+                        <ul class="list-unstyled small d-flex flex-column gap-2">
+                            <li><a href="<%= ResolveUrl("~/User/MonAn.aspx") %>" class="text-decoration-none text-muted">Tất cả công thức</a></li>
+                            <li><a href="<%= ResolveUrl("~/User/DiaPhuong.aspx") %>" class="text-decoration-none text-muted">Đặc sản 13 tỉnh thành</a></li>
+                            <li><a href="<%= ResolveUrl("~/User/MonAnYeuThich.aspx") %>" class="text-decoration-none text-muted">Bộ sưu tập đã lưu</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-6">
+                        <h6 class="fw-bold mb-3">Danh mục phổ biến</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="<%= ResolveUrl("~/User/MonAn.aspx?madm=1") %>" class="badge bg-white text-dark border text-decoration-none p-2">Món chính</a>
+                            <a href="<%= ResolveUrl("~/User/MonAn.aspx?madm=2") %>" class="badge bg-white text-dark border text-decoration-none p-2">Món nước</a>
+                            <a href="<%= ResolveUrl("~/User/MonAn.aspx?madm=3") %>" class="badge bg-white text-dark border text-decoration-none p-2">Món ăn vặt</a>
+                            <a href="<%= ResolveUrl("~/User/MonAn.aspx?madm=5") %>" class="badge bg-white text-dark border text-decoration-none p-2">Đặc sản địa phương</a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="my-4" style="border-color: rgba(184, 107, 61, 0.2);" />
+                <div class="text-center small text-muted">
+                    &copy; 2026 TasteOfMekong - Kho Công Thức Ẩm Thực Miền Tây.
+                </div>
+            </div>
+        </footer>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server">
+    </asp:ContentPlaceHolder>
+</body>
+</html>
