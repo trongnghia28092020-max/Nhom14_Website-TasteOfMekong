@@ -99,6 +99,34 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Images\MonAn\bakhiarangme.jpg" />
+    <Content Include="Images\MonAn\banhbothotnot.jpg" />
+    <Content Include="Images\MonAn\banhcanhcotdua.jpg" />
+    <Content Include="Images\MonAn\banhcong.jpg" />
+    <Content Include="Images\MonAn\banhkhot.jpg" />
+    <Content Include="Images\MonAn\banhxeo.jpg" />
+    <Content Include="Images\MonAn\botungxeo.jpg" />
+    <Content Include="Images\MonAn\bunca.jpg" />
+    <Content Include="Images\MonAn\bunmam.jpg" />
+    <Content Include="Images\MonAn\cakhoto.jpg" />
+    <Content Include="Images\MonAn\calocnuongchui.jpg" />
+    <Content Include="Images\MonAn\canhchua.jpg" />
+    <Content Include="Images\MonAn\canhkhoaimo.jpg" />
+    <Content Include="Images\MonAn\chaocamientay.jpg" />
+    <Content Include="Images\MonAn\chaolong.jpg" />
+    <Content Include="Images\MonAn\chuoinepnuong.jpg" />
+    <Content Include="Images\MonAn\chuotdongchien.jpg" />
+    <Content Include="Images\MonAn\duongdua.jpg" />
+    <Content Include="Images\MonAn\gahapruou.jpg" />
+    <Content Include="Images\MonAn\hutieusadec.jpg" />
+    <Content Include="Images\MonAn\khoquet.jpg" />
+    <Content Include="Images\MonAn\laucathaclac.jpg" />
+    <Content Include="Images\MonAn\laumam.jpg" />
+    <Content Include="Images\MonAn\mamtrung.jpg" />
+    <Content Include="Images\MonAn\ocbuoutieuxanh.jpg" />
+    <Content Include="Images\MonAn\rbunrieucua.jpg" />
+    <Content Include="Images\MonAn\vitnauchao.jpg" />
+    <Content Include="Images\MonAn\vunuchandai.jpg" />
     <Content Include="User\ChiTietMonAn.aspx" />
     <Content Include="User\DiaPhuong.aspx" />
     <Content Include="User\Global.asax" />
@@ -302,7 +330,6 @@
     <Folder Include="App_Data\" />
     <Folder Include="Images\Banner\" />
     <Folder Include="Images\DiaPhuong\" />
-    <Folder Include="Images\MonAn\" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202612191538579_InitialCreate.resx">
