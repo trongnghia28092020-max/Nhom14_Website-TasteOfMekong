@@ -99,6 +99,54 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Images\Banner\banhxeo.jpg" />
+    <Content Include="Images\Banner\mam.jpg" />
+    <Content Include="Images\DiaPhuong\AnGiang\boleonui.jpg" />
+    <Content Include="Images\DiaPhuong\AnGiang\bunca.jpg" />
+    <Content Include="Images\DiaPhuong\AnGiang\comtamlx.jpg" />
+    <Content Include="Images\DiaPhuong\AnGiang\goisaudau.jpg" />
+    <Content Include="Images\DiaPhuong\BacLieu\banhtamngandua.jpg" />
+    <Content Include="Images\DiaPhuong\BacLieu\bunbocay.jpg" />
+    <Content Include="Images\DiaPhuong\BacLieu\laumam.jpg" />
+    <Content Include="Images\DiaPhuong\BenTre\chuoidap.jpg" />
+    <Content Include="Images\DiaPhuong\BenTre\comdua.jpg" />
+    <Content Include="Images\DiaPhuong\BenTre\duongdua.jpg" />
+    <Content Include="Images\DiaPhuong\CaMau\chatrungmucdatmui.jpg" />
+    <Content Include="Images\DiaPhuong\CaMau\cua.jpg" />
+    <Content Include="Images\DiaPhuong\CaMau\laumam.jpg" />
+    <Content Include="Images\DiaPhuong\CaMau\vopnuong.jpg" />
+    <Content Include="Images\DiaPhuong\CanTho\banhcong.jpg" />
+    <Content Include="Images\DiaPhuong\CanTho\banhtetlacam.jpg" />
+    <Content Include="Images\DiaPhuong\CanTho\nemcairang.jpg" />
+    <Content Include="Images\DiaPhuong\CanTho\vitnauchao.jpg" />
+    <Content Include="Images\DiaPhuong\DongThap\calinh.jpg" />
+    <Content Include="Images\DiaPhuong\DongThap\chuotdongchien.jpg" />
+    <Content Include="Images\DiaPhuong\DongThap\hutieusadec.jpg" />
+    <Content Include="Images\DiaPhuong\DongThap\nemlaivung.jpg" />
+    <Content Include="Images\DiaPhuong\HauGiang\calocnuongchui.jpg" />
+    <Content Include="Images\DiaPhuong\HauGiang\chaolongcaitat.jpg" />
+    <Content Include="Images\DiaPhuong\HauGiang\dotchoi.jpg" />
+    <Content Include="Images\DiaPhuong\HauGiang\laucathaclac.jpg" />
+    <Content Include="Images\DiaPhuong\KienGiang\bunken.jpg" />
+    <Content Include="Images\DiaPhuong\KienGiang\bunquay.jpg" />
+    <Content Include="Images\DiaPhuong\KienGiang\goicachich.jpg" />
+    <Content Include="Images\DiaPhuong\LongAn\banhtetlongan.jpg" />
+    <Content Include="Images\DiaPhuong\LongAn\canhchuacachot.jpg" />
+    <Content Include="Images\DiaPhuong\LongAn\lapxuongcanduoc.jpg" />
+    <Content Include="Images\DiaPhuong\LongAn\laumam.jpg" />
+    <Content Include="Images\DiaPhuong\SocTrang\banhongladua.jpg" />
+    <Content Include="Images\DiaPhuong\SocTrang\banhpia.jpg" />
+    <Content Include="Images\DiaPhuong\SocTrang\bunnuocleo.jpg" />
+    <Content Include="Images\DiaPhuong\SocTrang\misua.jpg" />
+    <Content Include="Images\DiaPhuong\TienGiang\banhgiagocong.jpg" />
+    <Content Include="Images\DiaPhuong\TienGiang\calocraudang.jpg" />
+    <Content Include="Images\DiaPhuong\TienGiang\hutieu.jpg" />
+    <Content Include="Images\DiaPhuong\TraVinh\bunnuocleo.jpg" />
+    <Content Include="Images\DiaPhuong\TraVinh\chuurangme.jpg" />
+    <Content Include="Images\DiaPhuong\TraVinh\duasap.jpg" />
+    <Content Include="Images\DiaPhuong\VinhLong\cataituongchienxu.jpg" />
+    <Content Include="Images\DiaPhuong\VinhLong\chuotnuonglu.jpg" />
+    <Content Include="Images\DiaPhuong\VinhLong\culaolucsi.jpg" />
     <Content Include="Images\MonAn\bakhiarangme.jpg" />
     <Content Include="Images\MonAn\banhbothotnot.jpg" />
     <Content Include="Images\MonAn\banhcanhcotdua.jpg" />
@@ -328,8 +376,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Images\Banner\" />
-    <Folder Include="Images\DiaPhuong\" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202612191538579_InitialCreate.resx">
