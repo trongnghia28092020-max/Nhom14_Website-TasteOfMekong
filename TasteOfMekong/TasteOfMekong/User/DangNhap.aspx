@@ -53,10 +53,10 @@
                         <label for="txtEmail" style="display:block; font-size:.88rem; font-weight:700; margin-bottom:9px;">Email</label>
                         <div style="position:relative;">
                             <i class="bi bi-envelope" style="position:absolute; left:17px; top:50%; transform:translateY(-50%); color:#A18F7D; font-size:1.05rem;"></i>
-                            <input id="txtEmail" name="email" type="email" autocomplete="email" placeholder="Nhập địa chỉ email của bạn" required
+                            <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" autocomplete="email" placeholder="Nhập địa chỉ email của bạn" required="required"
                                 style="width:100%; height:54px; padding:0 16px 0 48px; border:1px solid #E9DED1; border-radius:14px; outline:none; background:#FCF9F4; color:#382E26; font:500 .9rem 'Be Vietnam Pro',sans-serif; transition:all .25s ease;"
                                 onfocus="this.style.borderColor='#B86B3D';this.style.boxShadow='0 0 0 4px rgba(184,107,61,.10)';this.style.background='#fff';"
-                                onblur="this.style.borderColor='#E9DED1';this.style.boxShadow='none';this.style.background='#FCF9F4';" />
+                                onblur="this.style.borderColor='#E9DED1';this.style.boxShadow='none';this.style.background='#FCF9F4';"></asp:TextBox>
                         </div>
                     </div>
 
@@ -64,10 +64,10 @@
                         <label for="txtMatKhau" style="display:block; font-size:.88rem; font-weight:700; margin-bottom:9px;">Mật khẩu</label>
                         <div style="position:relative;">
                             <i class="bi bi-lock" style="position:absolute; left:17px; top:50%; transform:translateY(-50%); color:#A18F7D; font-size:1.05rem;"></i>
-                            <input id="txtMatKhau" name="matkhau" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required
+                            <asp:TextBox ID="txtMatKhau" runat="server" TextMode="Password" autocomplete="current-password" placeholder="Nhập mật khẩu" required="required"
                                 style="width:100%; height:54px; padding:0 52px 0 48px; border:1px solid #E9DED1; border-radius:14px; outline:none; background:#FCF9F4; color:#382E26; font:500 .9rem 'Be Vietnam Pro',sans-serif; transition:all .25s ease;"
                                 onfocus="this.style.borderColor='#B86B3D';this.style.boxShadow='0 0 0 4px rgba(184,107,61,.10)';this.style.background='#fff';"
-                                onblur="this.style.borderColor='#E9DED1';this.style.boxShadow='none';this.style.background='#FCF9F4';" />
+                                onblur="this.style.borderColor='#E9DED1';this.style.boxShadow='none';this.style.background='#FCF9F4';"></asp:TextBox>
                             <button type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="togglePassword('txtMatKhau',this)" style="position:absolute; right:13px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#8C7D70; font-size:1.1rem; padding:6px;"><i class="bi bi-eye"></i></button>
                         </div>
                     </div>
@@ -79,12 +79,10 @@
                         <a href="#" onclick="return false;" style="color:#B86B3D; font-size:.84rem; font-weight:600; text-decoration:none;">Quên mật khẩu?</a>
                     </div>
 
-                    <button type="button" onclick="demoNotice()" style="width:100%; height:54px; border:0; border-radius:14px; color:#fff; background:linear-gradient(100deg,#B86B3D,#C77C4D); font:700 .95rem 'Be Vietnam Pro',sans-serif; box-shadow:0 10px 22px rgba(184,107,61,.23); transition:all .25s ease; cursor:pointer;"
+                    <asp:Button ID="btnDangNhap" runat="server" Text="Đăng nhập  →" OnClick="btnDangNhap_Click" UseSubmitBehavior="true" style="width:100%; height:54px; border:0; border-radius:14px; color:#fff; background:linear-gradient(100deg,#B86B3D,#C77C4D); font:700 .95rem 'Be Vietnam Pro',sans-serif; box-shadow:0 10px 22px rgba(184,107,61,.23); transition:all .25s ease; cursor:pointer;"
                         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 15px 28px rgba(184,107,61,.30)';"
-                        onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 10px 22px rgba(184,107,61,.23)';">
-                        Đăng nhập <i class="bi bi-arrow-right ms-2"></i>
-                    </button>
-                    <div id="demoMessage" role="status" style="display:none; margin-top:14px; padding:11px 13px; border-radius:12px; background:#F8F1E7; color:#687B53; font-size:.82rem; text-align:center;">Đây là giao diện minh họa, chức năng đăng nhập sẽ được kết nối sau.</div>
+                        onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 10px 22px rgba(184,107,61,.23)';" />
+                    <asp:Label ID="lblError" runat="server" CssClass="alert alert-danger d-block" role="alert" Visible="false" style="margin-top:14px; margin-bottom:0; padding:11px 13px; border-radius:12px; font-size:.82rem; text-align:center;"></asp:Label>
 
                     <div style="display:flex; align-items:center; gap:14px; margin:27px 0 22px; color:#A18F7D; font-size:.78rem;">
                         <span style="height:1px; flex:1; background:#EEE5DA;"></span> HOẶC <span style="height:1px; flex:1; background:#EEE5DA;"></span>
@@ -104,11 +102,6 @@
         var icon = button.querySelector('i');
         input.type = input.type === 'password' ? 'text' : 'password';
         icon.className = input.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
-    }
-    function demoNotice() {
-        var message = document.getElementById('demoMessage');
-        message.style.display = 'block';
-        message.className = 'animate__animated animate__fadeIn';
     }
 </script>
 </body>

@@ -197,15 +197,9 @@
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Admin\Admin.Master.designer.cs">
-      <DependentUpon>Admin.Master</DependentUpon>
-    </Compile>
     <Compile Include="Admin\Dashboard.aspx.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Admin\Dashboard.aspx.designer.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\QuanLyBinhLuan.aspx.cs">
       <DependentUpon>QuanLyBinhLuan.aspx</DependentUpon>
@@ -270,6 +264,10 @@
       <DependentUpon>ChiTietMonAn.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="User\DangNhap.aspx.cs">
+      <DependentUpon>DangNhap.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="User\DiaPhuong.aspx.cs">
       <DependentUpon>DiaPhuong.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -299,10 +297,6 @@
     </Compile>
     <Compile Include="User\DangKy.aspx.designer.cs">
       <DependentUpon>DangKy.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="User\DangNhap.aspx.cs">
-      <DependentUpon>DangNhap.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="User\DangNhap.aspx.designer.cs">
       <DependentUpon>DangNhap.aspx</DependentUpon>
