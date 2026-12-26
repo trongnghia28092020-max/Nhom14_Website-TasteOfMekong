@@ -1,15 +1,190 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="QuanLyDanhMuc.aspx.cs" Inherits="TasteOfMekong.Admin.QuanLyDanhMuc" %>
+﻿<%@ Page
+    Title="Quản lý danh mục"
+    Language="C#"
+    MasterPageFile="~/Admin/Admin.Master"
+    AutoEventWireup="true"
+    CodeBehind="QuanLyDanhMuc.aspx.cs"
+    Inherits="TasteOfMekong.Admin.QuanLyDanhMuc" %>
 
-<!DOCTYPE html>
+<asp:Content
+    ID="TitleContent"
+    ContentPlaceHolderID="TitleContent"
+    runat="server">
+    Quản lý danh mục - TasteOfMekong Admin
+</asp:Content>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title></title>
-</head>
-<body>
-    <form id="form1" runat="server">
+<asp:Content
+    ID="Content"
+    ContentPlaceHolderID="ContentPlaceHolder1"
+    runat="server">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
+            <h1 class="h4 fw-bold mb-1">Quản lý danh mục</h1>
+            <p class="text-muted small mb-0">
+                Thêm, sửa và xóa danh mục món ăn.
+            </p>
         </div>
-    </form>
-</body>
-</html>
+    </div>
+
+    <asp:Literal ID="litMessage" runat="server" />
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="admin-card p-3">
+                <h2 class="h6 fw-bold mb-3">
+                    <asp:Literal
+                        ID="litFormTitle"
+                        runat="server"
+                        Text="Thêm danh mục mới" />
+                </h2>
+
+                <asp:HiddenField
+                    ID="hfMaDanhMuc"
+                    runat="server"
+                    Value="0" />
+
+                <div class="mb-3">
+                    <label
+                        for="<%= txtTenDanhMuc.ClientID %>"
+                        class="form-label small fw-semibold">
+                        Tên danh mục
+                    </label>
+
+                    <asp:TextBox
+                        ID="txtTenDanhMuc"
+                        runat="server"
+                        CssClass="form-control"
+                        MaxLength="150"
+                        placeholder="Ví dụ: Món nước, Món kho..." />
+
+                    <asp:RequiredFieldValidator
+                        ID="valTenDanhMuc"
+                        runat="server"
+                        ControlToValidate="txtTenDanhMuc"
+                        ErrorMessage="Vui lòng nhập tên danh mục."
+                        CssClass="text-danger small"
+                        Display="Dynamic" />
+                </div>
+
+                <div class="mb-3">
+                    <label
+                        for="<%= txtMoTa.ClientID %>"
+                        class="form-label small fw-semibold">
+                        Mô tả
+                    </label>
+
+                    <asp:TextBox
+                        ID="txtMoTa"
+                        runat="server"
+                        CssClass="form-control"
+                        TextMode="MultiLine"
+                        Rows="4"
+                        placeholder="Mô tả ngắn về danh mục..." />
+                </div>
+
+                <div class="d-flex gap-2">
+                    <asp:Button
+                        ID="btnSave"
+                        runat="server"
+                        CssClass="btn admin-primary"
+                        Text="Lưu danh mục"
+                        OnClick="btnSave_Click" />
+
+                    <asp:Button
+                        ID="btnCancel"
+                        runat="server"
+                        CssClass="btn btn-outline-secondary"
+                        Text="Hủy"
+                        Visible="false"
+                        CausesValidation="false"
+                        OnClick="btnCancel_Click" />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="admin-card">
+                <div class="table-responsive">
+                    <asp:Repeater
+                        ID="rptCategories"
+                        runat="server"
+                        OnItemCommand="rptCategories_ItemCommand">
+
+                        <HeaderTemplate>
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-3">ID</th>
+                                        <th>Tên danh mục</th>
+                                        <th>Mô tả</th>
+                                        <th class="text-center">Số món ăn</th>
+                                        <th class="text-end pe-3">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        </HeaderTemplate>
+
+                        <ItemTemplate>
+                            <tr>
+                                <td class="ps-3 text-muted small">
+                                    #<%# Eval("MaDanhMuc") %>
+                                </td>
+
+                                <td class="fw-semibold">
+                                    <%# Encode(Eval("TenDanhMuc")) %>
+                                </td>
+
+                                <td class="small text-muted">
+                                    <%# Encode(Eval("MoTa")) %>
+                                </td>
+
+                                <td class="text-center">
+                                    <span class="badge text-bg-light">
+                                        <%# Eval("SoLuongMonAn") %>
+                                    </span>
+                                </td>
+
+                                <td class="text-end pe-3 text-nowrap">
+                                    <asp:LinkButton
+                                        ID="btnEdit"
+                                        runat="server"
+                                        CssClass="btn btn-sm btn-outline-primary me-1"
+                                        CommandName="Edit"
+                                        CommandArgument='<%# Eval("MaDanhMuc") %>'
+                                        CausesValidation="false">
+                                        <i class="bi bi-pencil me-1"></i>Sửa
+                                    </asp:LinkButton>
+
+                                    <asp:LinkButton
+                                        ID="btnDelete"
+                                        runat="server"
+                                        CssClass="btn btn-sm btn-outline-danger"
+                                        CommandName="Delete"
+                                        CommandArgument='<%# Eval("MaDanhMuc") %>'
+                                        CausesValidation="false"
+                                        OnClientClick="return confirm('Bạn có chắc muốn xóa danh mục này không?');">
+                                        <i class="bi bi-trash me-1"></i>Xóa
+                                    </asp:LinkButton>
+                                </td>
+                            </tr>
+                        </ItemTemplate>
+
+                        <FooterTemplate>
+                                </tbody>
+                            </table>
+                        </FooterTemplate>
+                    </asp:Repeater>
+
+                    <asp:Panel
+                        ID="pnlEmpty"
+                        runat="server"
+                        CssClass="text-center text-muted small p-4"
+                        Visible="false">
+                        Chưa có danh mục nào.
+                    </asp:Panel>
+                </div>
+            </div>
+        </div>
+    </div>
+</asp:Content>
