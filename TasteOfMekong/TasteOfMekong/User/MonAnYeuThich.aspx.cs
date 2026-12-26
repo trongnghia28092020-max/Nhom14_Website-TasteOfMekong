@@ -1,10 +1,11 @@
-using System;
+﻿using System;
 using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using TasteOfMekong.DAL;
+using TasteOfMekong.Models;
 
 namespace TasteOfMekong.User
 {
@@ -95,7 +96,18 @@ namespace TasteOfMekong.User
         private bool TryGetAccountId(out int accountId)
         {
             accountId = 0;
-            object value = Session["MaTaiKhoan"];
+            object value = Session["MaTaiKhoan"]
+                ?? Session["TaiKhoanId"]
+                ?? Session["UserId"]
+                ?? Session["TaiKhoan"]
+                ?? Session["User"];
+
+            if (value is TaiKhoan account)
+            {
+                accountId = account.MaTaiKhoan;
+                return accountId > 0;
+            }
+
             return value != null && int.TryParse(Convert.ToString(value), out accountId) && accountId > 0;
         }
 
@@ -125,8 +137,14 @@ namespace TasteOfMekong.User
 
         protected string GetImageUrl(object value)
         {
-            string image = Convert.ToString(value);
-            return HasImage(image) ? ResolveUrl(image) : string.Empty;
+            string image = Convert.ToString(value).Trim().Replace("\\", "/");
+            if (string.IsNullOrWhiteSpace(image))
+                return string.Empty;
+
+            if (image.StartsWith("~/", StringComparison.Ordinal))
+                return ResolveUrl(image);
+
+            return ResolveUrl("~/" + image.TrimStart('/'));
         }
 
         protected string Encode(object value)

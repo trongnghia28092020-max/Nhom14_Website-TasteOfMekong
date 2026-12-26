@@ -253,10 +253,10 @@
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <div class="img-placeholder-box hero-img-frame">
-                        <i class="bi bi-image"></i>
-                        <span>Khung ảnh giới thiệu TasteOfMekong (600x400px)</span>
-                    </div>
+                <img src='<%= ResolveUrl("~/Images/Banner/hero-mekong.png") %>'
+                     alt="Ẩm thực miền Tây TasteOfMekong"
+                     class="hero-img-frame w-100 object-fit-cover"
+                     onerror="this.onerror=null;this.src='<%= ResolveUrl("~/Images/MonAn/mam.jpg") %>';" />
                 </div>
             </div>
         </div>
@@ -274,10 +274,10 @@
                     <div class="carousel-item active">
                         <div class="row g-0 align-items-center">
                             <div class="col-lg-6">
-                                <div class="img-placeholder-box banner-img-frame">
-                                    <i class="bi bi-card-image"></i>
-                                    <span>Khung ảnh Banner Món Nổi Bật 1</span>
-                                </div>
+                                <img src='<%= ResolveUrl("~/Images/Banner/mam.jpg") %>'
+                                     alt="Lẩu Mắm Miền Tây"
+                                     class="banner-img-frame w-100 object-fit-cover"
+                                     onerror="this.onerror=null;this.src='<%= ResolveUrl("~/Images/MonAn/laumam.jpg") %>';" />
                             </div>
                             <div class="col-lg-6 p-4 p-lg-5">
                                 <div class="d-flex align-items-center gap-2 mb-3">
@@ -295,10 +295,10 @@
                     <div class="carousel-item">
                         <div class="row g-0 align-items-center">
                             <div class="col-lg-6">
-                                <div class="img-placeholder-box banner-img-frame">
-                                    <i class="bi bi-card-image"></i>
-                                    <span>Khung ảnh Banner Món Nổi Bật 2</span>
-                                </div>
+                                <img src='<%= ResolveUrl("~/Images/Banner/banhxeo.jpg") %>'
+                                     alt="Bánh Xèo Miền Tây"
+                                     class="banner-img-frame w-100 object-fit-cover"
+                                     onerror="this.onerror=null;this.src='<%= ResolveUrl("~/Images/MonAn/banhxeo.jpg") %>';" />
                             </div>
                             <div class="col-lg-6 p-4 p-lg-5">
                                 <div class="d-flex align-items-center gap-2 mb-3">
@@ -355,10 +355,10 @@
                             <div class="recipe-card">
                                 <div class="position-relative">
                                     <span class="badge-new">Mới</span>
-                                    <div class="img-placeholder-box recipe-img-frame">
-                                        <i class="bi bi-image"></i>
-                                        <span><%# Eval("TenMonAn") %></span>
-                                    </div>
+                                    <img src='<%# ResolveImageUrl(Eval("HinhAnh")) %>'
+                                         alt='<%# Eval("TenMonAn") %>'
+                                         class="recipe-img-frame w-100 object-fit-cover"
+                                         onerror="this.onerror=null;this.src='<%= ResolveUrl("~/Images/MonAn/cakhotu.jpg") %>';" />
                                 </div>
                                 <div class="p-3 d-flex flex-column flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-center mb-2 recipe-meta">
@@ -394,10 +394,10 @@
                             <div class="recipe-card">
                                 <div class="position-relative">
                                     <span class="badge-fav"><i class="bi bi-heart-fill"></i> <%# Eval("LuotThich") %></span>
-                                    <div class="img-placeholder-box recipe-img-frame">
-                                        <i class="bi bi-image"></i>
-                                        <span><%# Eval("TenMonAn") %></span>
-                                    </div>
+                                    <img src='<%# ResolveImageUrl(Eval("HinhAnh")) %>'
+                                         alt='<%# Eval("TenMonAn") %>'
+                                         class="recipe-img-frame w-100 object-fit-cover"
+                                         onerror="this.onerror=null;this.src='<%= ResolveUrl("~/Images/MonAn/laumam.jpg") %>';" />
                                 </div>
                                 <div class="p-3 d-flex flex-column flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-center mb-2 recipe-meta">

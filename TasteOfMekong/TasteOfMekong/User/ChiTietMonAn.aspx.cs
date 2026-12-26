@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data.Entity;
 using System.Linq;
 using System.Web;
@@ -25,7 +25,9 @@ namespace TasteOfMekong.User
         protected Literal litCookingTime;
         protected Literal litDifficulty;
         protected Literal litRating;
-        protected Button btnFavorite;
+        protected LinkButton btnFavorite;
+        protected HtmlGenericControl iconFavorite;
+        protected Literal litFavoriteText;
         protected Label lblMessage;
         protected Repeater rptIngredients;
         protected Panel pnlNoIngredients;
@@ -76,7 +78,10 @@ namespace TasteOfMekong.User
                 litCookingTime.Text = GetCookingTime(recipe.ThoiGianNau);
                 litDifficulty.Text = Server.HtmlEncode(string.IsNullOrWhiteSpace(recipe.DoKho) ? "Chưa cập nhật" : recipe.DoKho);
 
-                var rating = recipe.DanhGias == null || recipe.DanhGias.Count == 0 ? 0 : recipe.DanhGias.Average(x => x.SoSao);
+                double rating = db.DanhGias.AsNoTracking()
+                    .Where(x => x.MaMonAn == recipeId)
+                    .Select(x => (double?)x.SoSao)
+                    .Average() ?? 0;
                 litRating.Text = rating > 0 ? rating.ToString("0.0") + "/5" : "Chưa có đánh giá";
                 BindImage(recipe.HinhAnh, recipe.TenMonAn);
 
@@ -103,12 +108,12 @@ namespace TasteOfMekong.User
             int accountId;
             if (!TryGetAccountId(out accountId))
             {
-                btnFavorite.Text = "<i class=\"bi bi-heart me-1\"></i>Lưu yêu thích";
+                SetFavoriteButton(false);
                 return;
             }
 
             bool saved = db.YeuThichs.AsNoTracking().Any(x => x.MaTaiKhoan == accountId && x.MaMonAn == recipeId);
-            btnFavorite.Text = saved ? "<i class=\"bi bi-heart-fill me-1\"></i>Bỏ yêu thích" : "<i class=\"bi bi-heart me-1\"></i>Lưu yêu thích";
+            SetFavoriteButton(saved);
         }
 
         private void LoadComments(TasteOfMekongDbContext db, int recipeId)
@@ -228,7 +233,31 @@ namespace TasteOfMekong.User
             iconPlaceholder.Visible = !hasImage;
             textPlaceholder.Visible = !hasImage;
             imgRecipe.AlternateText = recipeName ?? "Ảnh món ăn";
-            if (hasImage) imgRecipe.ImageUrl = ResolveUrl(imagePath);
+            imgRecipe.Style["object-fit"] = "cover";
+            imgRecipe.ImageUrl = hasImage ? NormalizeImageUrl(imagePath) : string.Empty;
+        }
+
+        private string NormalizeImageUrl(string imagePath)
+        {
+            string path = (imagePath ?? string.Empty).Trim().Replace("\\", "/");
+            if (string.IsNullOrWhiteSpace(path))
+                return string.Empty;
+
+            Uri absoluteUri;
+            if (Uri.TryCreate(path, UriKind.Absolute, out absoluteUri)
+                && (absoluteUri.Scheme == Uri.UriSchemeHttp || absoluteUri.Scheme == Uri.UriSchemeHttps))
+                return path;
+
+            if (path.StartsWith("~/", StringComparison.Ordinal))
+                return ResolveUrl(path);
+
+            return ResolveUrl("~/" + path.TrimStart('/'));
+        }
+
+        private void SetFavoriteButton(bool saved)
+        {
+            iconFavorite.Attributes["class"] = saved ? "bi bi-heart-fill me-1" : "bi bi-heart me-1";
+            litFavoriteText.Text = saved ? "Bỏ yêu thích" : "Lưu yêu thích";
         }
 
         protected string GetInitial(object value)

@@ -1,9 +1,10 @@
-<%@ Page Title="Chi tiết món ăn - TasteOfMekong" Language="C#" MasterPageFile="~/User/Site.Master" AutoEventWireup="true" CodeBehind="ChiTietMonAn.aspx.cs" Inherits="TasteOfMekong.User.ChiTietMonAn" %>
+﻿<%@ Page Title="Chi tiết món ăn - TasteOfMekong" Language="C#" MasterPageFile="~/User/Site.Master" AutoEventWireup="true" CodeBehind="ChiTietMonAn.aspx.cs" Inherits="TasteOfMekong.User.ChiTietMonAn" %>
 
 <asp:Content ID="HeadContent" ContentPlaceHolderID="head" runat="server">
     <style>
         .detail-hero { background: linear-gradient(180deg, var(--color-cream) 0%, #fff 100%); padding: 42px 0; }
         .detail-image { min-height: 360px; border-radius: 24px; }
+        .detail-image img { height: 100%; object-fit: cover; width: 100%; }
         .detail-title { color: var(--color-brown); font-size: 2.35rem; font-weight: 800; line-height: 1.25; }
         .detail-label { color: var(--color-green); font-size: .8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
         .detail-meta { color: var(--color-text-muted); font-size: .88rem; }
@@ -38,7 +39,7 @@
                 <div class="row g-4 align-items-center">
                     <div class="col-lg-5">
                         <asp:Panel ID="pnlRecipeImage" runat="server" CssClass="img-placeholder-box detail-image">
-                            <asp:Image ID="imgRecipe" runat="server" AlternateText="Ảnh món ăn" />
+                            <asp:Image ID="imgRecipe" runat="server" AlternateText="Ảnh món ăn" Style="object-fit: cover;" />
                             <i class="bi bi-egg-fried" id="iconPlaceholder" runat="server"></i>
                             <span id="textPlaceholder" runat="server">Hương vị miền Tây</span>
                         </asp:Panel>
@@ -57,7 +58,7 @@
                             <span class="rating-large"><i class="bi bi-star-fill me-1"></i><asp:Literal ID="litRating" runat="server" /></span>
                         </div>
                         <div class="d-flex flex-wrap gap-2">
-                            <asp:Button ID="btnFavorite" runat="server" CssClass="btn btn-terracotta" OnClick="btnFavorite_Click" />
+                            <asp:LinkButton ID="btnFavorite" runat="server" CssClass="btn btn-terracotta" OnClick="btnFavorite_Click" CausesValidation="false"><i id="iconFavorite" runat="server" class="bi bi-heart me-1"></i><asp:Literal ID="litFavoriteText" runat="server">Lưu yêu thích</asp:Literal></asp:LinkButton>
                             <a class="btn btn-outline-terracotta" href="#reviews"><i class="bi bi-chat-left-text me-1"></i>Đánh giá & bình luận</a>
                         </div>
                         <asp:Label ID="lblMessage" runat="server" CssClass="alert alert-message d-block mt-3 mb-0" Visible="false" />

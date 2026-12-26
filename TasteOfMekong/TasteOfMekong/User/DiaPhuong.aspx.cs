@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data.Entity;
 using System.Linq;
 using System.Web;
@@ -35,7 +35,8 @@ namespace TasteOfMekong.User
                 if (!string.IsNullOrWhiteSpace(search))
                 {
                     search = search.Trim();
-                    query = query.Where(x => x.TenDiaPhuong.Contains(search));
+                    query = query.Where(x => x.TenDiaPhuong.Contains(search)
+                        || (x.MoTa != null && x.MoTa.Contains(search)));
                 }
 
                 var locations = query.OrderBy(x => x.TenDiaPhuong)
@@ -80,8 +81,14 @@ namespace TasteOfMekong.User
 
         protected string GetImageUrl(object value)
         {
-            string image = Convert.ToString(value);
-            return HasImage(image) ? ResolveUrl(image) : string.Empty;
+            string image = Convert.ToString(value).Trim().Replace("\\", "/");
+            if (string.IsNullOrWhiteSpace(image))
+                return string.Empty;
+
+            if (image.StartsWith("~/", StringComparison.Ordinal))
+                return ResolveUrl(image);
+
+            return ResolveUrl("~/" + image.TrimStart('/'));
         }
 
         protected string Encode(object value)

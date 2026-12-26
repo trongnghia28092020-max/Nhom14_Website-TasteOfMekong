@@ -193,8 +193,14 @@ namespace TasteOfMekong.User
 
         protected string GetImageUrl(object value)
         {
-            string image = Convert.ToString(value);
-            return HasImage(image) ? ResolveUrl(image) : string.Empty;
+            string image = (Convert.ToString(value) ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(image))
+                return ResolveUrl("~/Images/MonAn/cakhotu.jpg");
+
+            if (image.StartsWith("~/", StringComparison.Ordinal) || image.StartsWith("/", StringComparison.Ordinal))
+                return ResolveUrl(image);
+
+            return ResolveUrl("~/" + image.TrimStart('/'));
         }
 
         protected string GetCookingTime(object value)

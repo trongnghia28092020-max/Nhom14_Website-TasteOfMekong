@@ -1,4 +1,4 @@
-<%@ Page Title="Đặc sản địa phương - TasteOfMekong" Language="C#" MasterPageFile="~/User/Site.Master" AutoEventWireup="true" CodeBehind="DiaPhuong.aspx.cs" Inherits="TasteOfMekong.User.DiaPhuong" %>
+﻿<%@ Page Title="Đặc sản địa phương - TasteOfMekong" Language="C#" MasterPageFile="~/User/Site.Master" AutoEventWireup="true" CodeBehind="DiaPhuong.aspx.cs" Inherits="TasteOfMekong.User.DiaPhuong" %>
 
 <asp:Content ID="HeadContent" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -57,7 +57,7 @@
                     <article class="location-card">
                         <a class="text-decoration-none" href='<%# GetLocationUrl(Eval("MaDiaPhuong")) %>'>
                             <asp:Panel runat="server" CssClass="img-placeholder-box location-image" Visible='<%# HasImage(Eval("HinhAnh")) %>'>
-                                <asp:Image runat="server" ImageUrl='<%# GetImageUrl(Eval("HinhAnh")) %>' AlternateText='<%# Encode(Eval("TenDiaPhuong")) %>' />
+                                <asp:Image runat="server" ImageUrl='<%# GetImageUrl(Eval("HinhAnh")) %>' AlternateText='<%# Eval("TenDiaPhuong") %>' />
                             </asp:Panel>
                             <asp:Panel runat="server" CssClass="img-placeholder-box location-image" Visible='<%# !HasImage(Eval("HinhAnh")) %>'>
                                 <i class="bi bi-geo-alt"></i><span>Vùng đất thân thương</span>

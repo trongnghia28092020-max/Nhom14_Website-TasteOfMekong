@@ -245,10 +245,19 @@
                         <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/User/DiaPhuong.aspx") %>">Đặc sản địa phương</a></li>
                         <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/User/MonAnYeuThich.aspx") %>">Món đã lưu</a></li>
                     </ul>
-                    <div class="d-flex gap-2">
-                        <a href="<%= ResolveUrl("~/User/DangNhap.aspx") %>" class="btn btn-outline-terracotta btn-sm px-3">Đăng nhập</a>
-                        <a href="<%= ResolveUrl("~/User/DangKy.aspx") %>" class="btn btn-terracotta btn-sm px-3">Đăng ký</a>
-                    </div>
+                        <asp:Panel ID="pnlGuest" runat="server" CssClass="d-flex gap-2">
+                            <a href="<%= ResolveUrl("~/User/DangNhap.aspx") %>" class="btn btn-outline-terracotta btn-sm px-3">Đăng nhập</a>
+                            <a href="<%= ResolveUrl("~/User/DangKy.aspx") %>" class="btn btn-terracotta btn-sm px-3">Đăng ký</a>
+                        </asp:Panel>
+
+                        <asp:Panel ID="pnlLoggedIn" runat="server" CssClass="d-flex align-items-center gap-2" Visible="false">
+                            <a href="<%= ResolveUrl("~/User/ThongTinCaNhan.aspx") %>" class="btn btn-outline-terracotta btn-sm px-3">
+                                <i class="bi bi-person-circle me-1"></i><asp:Literal ID="litUserName" runat="server" />
+                            </a>
+                            <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn btn-terracotta btn-sm px-3" OnClick="btnLogout_Click">
+                                Đăng xuất
+                            </asp:LinkButton>
+                        </asp:Panel>
                 </div>
             </div>
         </nav>

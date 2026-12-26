@@ -82,7 +82,10 @@
                     <article class="recipe-card-list">
                         <a class="text-decoration-none" href='<%# GetDetailUrl(Eval("MaMonAn")) %>'>
                             <asp:Panel runat="server" CssClass="img-placeholder-box recipe-image" Visible='<%# HasImage(Eval("HinhAnh")) %>'>
-                                <asp:Image runat="server" ImageUrl='<%# GetImageUrl(Eval("HinhAnh")) %>' AlternateText='<%# Eval("TenMonAn") %>' />
+                                <img src='<%# GetImageUrl(Eval("HinhAnh")) %>'
+                                     alt='<%# Eval("TenMonAn") %>'
+                                     class="w-100 h-100 object-fit-cover"
+                                     onerror="this.onerror=null;this.src='/Images/MonAn/cakhotu.jpg';" />
                             </asp:Panel>
                             <asp:Panel runat="server" CssClass="img-placeholder-box recipe-image" Visible='<%# !HasImage(Eval("HinhAnh")) %>'>
                                 <i class="bi bi-egg-fried"></i><span>Hương vị miền Tây</span>

@@ -1,4 +1,4 @@
-<%@ Page Title="Món ăn đã lưu - TasteOfMekong" Language="C#" MasterPageFile="~/User/Site.Master" AutoEventWireup="true" CodeBehind="MonAnYeuThich.aspx.cs" Inherits="TasteOfMekong.User.MonAnYeuThich" %>
+﻿<%@ Page Title="Món ăn đã lưu - TasteOfMekong" Language="C#" MasterPageFile="~/User/Site.Master" AutoEventWireup="true" CodeBehind="MonAnYeuThich.aspx.cs" Inherits="TasteOfMekong.User.MonAnYeuThich" %>
 
 <asp:Content ID="HeadContent" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -48,7 +48,7 @@
                     <article class="favorite-card">
                         <a class="text-decoration-none" href='<%# GetDetailUrl(Eval("MaMonAn")) %>'>
                             <asp:Panel runat="server" CssClass="img-placeholder-box favorite-image" Visible='<%# HasImage(Eval("HinhAnh")) %>'>
-                                <asp:Image runat="server" ImageUrl='<%# GetImageUrl(Eval("HinhAnh")) %>' AlternateText='<%# Encode(Eval("TenMonAn")) %>' />
+                                <asp:Image runat="server" ImageUrl='<%# GetImageUrl(Eval("HinhAnh")) %>' AlternateText='<%# Eval("TenMonAn") %>' />
                             </asp:Panel>
                             <asp:Panel runat="server" CssClass="img-placeholder-box favorite-image" Visible='<%# !HasImage(Eval("HinhAnh")) %>'>
                                 <i class="bi bi-egg-fried"></i><span>Hương vị miền Tây</span>
